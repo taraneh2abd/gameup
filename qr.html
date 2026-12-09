@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کدهای QR | گیم‌آپ</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;900&display=swap" rel="stylesheet">
+<style>
+body { margin:0; padding:24px; font-family:Vazirmatn, Tahoma, sans-serif; background:#0b0614; color:#fff; }
+h1 { text-align:center; margin-bottom:20px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px; max-width:1100px; margin:auto; }
+.t { background:#fff; color:#111; border-radius:20px; padding:16px; text-align:center; border-top:10px solid var(--c); break-inside:avoid; }
+.t img { width:100%; image-rendering:pixelated; }
+.t b { font-size:24px; font-weight:900; color:var(--c); display:block; }
+.t span { font-size:13px; }
+@media print { body { background:#fff; } h1 { color:#111; } }
+</style>
+</head>
+<body>
+<h1>اسکن کن، بازی کن!</h1>
+<div class="grid" id="g"></div>
+<script>
+fetch("games.json").then(r => r.json()).then(games => {
+  document.getElementById("g").innerHTML = games.map(g => `
+    <div class="t" style="--c:${g.c1}"><img src="qr/${g.id}.png" alt="QR ${g.name}"><b>${g.name}</b><span>گیم‌مستر صوتی: اسکن کن و گوش بده</span></div>`).join("");
+});
+</script>
+</body>
+</html>
